@@ -1,6 +1,6 @@
 <script lang="ts">
-	import {url} from '$lib/kit/paths';
-	import {links} from '$lib/data/site';
+	import {url} from '#lib/kit/paths.js';
+	import {links} from '#lib/data/site.js';
 </script>
 
 <section class="relative isolate flex min-h-[100svh] items-end overflow-hidden sm:items-center">

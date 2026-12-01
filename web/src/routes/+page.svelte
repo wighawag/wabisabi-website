@@ -1,11 +1,11 @@
 <script lang="ts">
-	import Head from '$lib/Head.svelte';
-	import Nav from '$lib/components/site/Nav.svelte';
-	import Hero from '$lib/components/site/Hero.svelte';
-	import SectionHeading from '$lib/components/site/SectionHeading.svelte';
-	import CodeBlock from '$lib/components/site/CodeBlock.svelte';
-	import {url} from '$lib/kit/paths';
-	import {formatSize} from '$lib/data/releases';
+	import Head from '#lib/Head.svelte';
+	import Nav from '#lib/components/site/Nav.svelte';
+	import Hero from '#lib/components/site/Hero.svelte';
+	import SectionHeading from '#lib/components/site/SectionHeading.svelte';
+	import CodeBlock from '#lib/components/site/CodeBlock.svelte';
+	import {url} from '#lib/kit/paths.js';
+	import {formatSize} from '#lib/data/releases.js';
 	import {
 		links,
 		latestRelease,
@@ -19,7 +19,7 @@
 		install,
 		installSteps,
 		keybinds,
-	} from '$lib/data/site';
+	} from '#lib/data/site.js';
 </script>
 
 <Head home={true} />

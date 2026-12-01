@@ -1,6 +1,6 @@
 <script lang="ts">
 	import {fly} from 'svelte/transition';
-	import type {ServiceWorkerStore} from '$lib/core/service-worker';
+	import type {ServiceWorkerStore} from '#lib/core/service-worker/index.js';
 
 	interface Props {
 		serviceWorker: ServiceWorkerStore;

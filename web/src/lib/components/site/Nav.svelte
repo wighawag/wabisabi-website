@@ -1,6 +1,6 @@
 <script lang="ts">
-	import {url} from '$lib/kit/paths';
-	import {nav, links} from '$lib/data/site';
+	import {url} from '#lib/kit/paths.js';
+	import {nav, links} from '#lib/data/site.js';
 </script>
 
 <nav
