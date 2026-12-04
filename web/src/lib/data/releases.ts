@@ -40,7 +40,12 @@ export function parseReleases(json: unknown, base = DOWNLOADS): Release[] {
 	if (!isRecord(json) || !Array.isArray(json.releases)) return [];
 	const out: Release[] = [];
 	for (const r of json.releases) {
-		if (!isRecord(r) || typeof r.version !== 'string' || !/^\d+\.\d+\.\d+/.test(r.version)) continue;
+		if (
+			!isRecord(r) ||
+			typeof r.version !== 'string' ||
+			!/^\d+\.\d+\.\d+/.test(r.version)
+		)
+			continue;
 		const dir = `${base}/v${r.version}`;
 		const files: ReleaseFile[] = [];
 		for (const f of Array.isArray(r.files) ? r.files : []) {
@@ -52,7 +57,13 @@ export function parseReleases(json: unknown, base = DOWNLOADS): Release[] {
 				typeof f.size === 'number' &&
 				typeof f.sha256 === 'string'
 			) {
-				files.push({name: f.name, kind: f.kind, size: f.size, sha256: f.sha256, url: `${dir}/${f.name}`});
+				files.push({
+					name: f.name,
+					kind: f.kind,
+					size: f.size,
+					sha256: f.sha256,
+					url: `${dir}/${f.name}`,
+				});
 			}
 		}
 		if (files.length === 0) continue;
@@ -67,7 +78,10 @@ export function parseReleases(json: unknown, base = DOWNLOADS): Release[] {
 	return out;
 }
 
-export function fileOf(release: Release, kind: ReleaseFile['kind']): ReleaseFile | undefined {
+export function fileOf(
+	release: Release,
+	kind: ReleaseFile['kind'],
+): ReleaseFile | undefined {
 	return release.files.find((f) => f.kind === kind);
 }
 
@@ -83,7 +97,9 @@ export function formatSize(bytes: number): string {
  */
 export function createLatestRelease(
 	fallback: Release,
-	fetchFn: typeof fetch | undefined = typeof fetch === 'undefined' ? undefined : fetch,
+	fetchFn: typeof fetch | undefined = typeof fetch === 'undefined'
+		? undefined
+		: fetch,
 	url = `${DOWNLOADS}/releases.json`,
 ): Readable<Release> {
 	return readable(fallback, (set) => {

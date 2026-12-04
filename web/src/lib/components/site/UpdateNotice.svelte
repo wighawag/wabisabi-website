@@ -34,8 +34,12 @@
 			>
 				<div class="flex items-start gap-4">
 					<div class="flex-1">
-						<p class="font-mono text-xs tracking-[0.2em] text-ash uppercase">Update</p>
-						<p class="mt-2 font-serif text-lg text-paper-light">A new version is available.</p>
+						<p class="font-mono text-xs tracking-[0.2em] text-ash uppercase">
+							Update
+						</p>
+						<p class="mt-2 font-serif text-lg text-paper-light">
+							A new version is available.
+						</p>
 						<p class="mt-1 text-sm text-paper-dim">Reload to get the update.</p>
 						<div class="mt-4 flex gap-3">
 							<button
@@ -56,7 +60,12 @@
 						onclick={() => serviceWorker.skip()}
 					>
 						<span class="sr-only">Close</span>
-						<svg class="size-5" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+						<svg
+							class="size-5"
+							viewBox="0 0 20 20"
+							fill="currentColor"
+							aria-hidden="true"
+						>
 							<path
 								d="M6.28 5.22a.75.75 0 0 0-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 1 0 1.06 1.06L10 11.06l3.72 3.72a.75.75 0 1 0 1.06-1.06L11.06 10l3.72-3.72a.75.75 0 0 0-1.06-1.06L10 8.94 6.28 5.22Z"
 							/>

@@ -12,7 +12,8 @@ export const links = {
 	readme: 'https://github.com/wighawag/wabisabi#readme',
 	modules: 'https://github.com/wighawag/nixos-modules',
 	notes: 'https://github.com/wighawag/wabisabi/tree/main/notes',
-	installerNotes: 'https://github.com/wighawag/wabisabi/blob/main/notes/installer.md',
+	installerNotes:
+		'https://github.com/wighawag/wabisabi/blob/main/notes/installer.md',
 	agentNotes: 'https://github.com/wighawag/wabisabi/blob/main/notes/agents.md',
 };
 
@@ -23,7 +24,9 @@ export const links = {
 export const fallbackRelease = fallback as Release;
 
 export const latestRelease = createLatestRelease(fallbackRelease);
-export const netinstall = derived(latestRelease, (r) => fileOf(r, 'netinstall'));
+export const netinstall = derived(latestRelease, (r) =>
+	fileOf(r, 'netinstall'),
+);
 export const offline = derived(latestRelease, (r) => fileOf(r, 'offline'));
 
 export const nav = [
@@ -67,46 +70,110 @@ export const stack: {group: string; rows: StackRow[]}[] = [
 	{
 		group: 'Desktop',
 		rows: [
-			{role: 'Compositor', choice: 'niri, scrollable tiling', license: 'GPL-3.0'},
-			{role: 'Login', choice: 'greetd + Noctalia greeter, or tuigreet', license: 'GPL / MIT'},
-			{role: 'Shell', choice: 'Noctalia, or Waybar + fuzzel + mako', license: 'MIT'},
+			{
+				role: 'Compositor',
+				choice: 'niri, scrollable tiling',
+				license: 'GPL-3.0',
+			},
+			{
+				role: 'Login',
+				choice: 'greetd + Noctalia greeter, or tuigreet',
+				license: 'GPL / MIT',
+			},
+			{
+				role: 'Shell',
+				choice: 'Noctalia, or Waybar + fuzzel + mako',
+				license: 'MIT',
+			},
 			{role: 'Lock and idle', choice: 'swaylock + swayidle', license: 'MIT'},
-			{role: 'Terminal', choice: 'Ghostty, or foot, kitty', license: 'MIT / GPL'},
+			{
+				role: 'Terminal',
+				choice: 'Ghostty, or foot, kitty',
+				license: 'MIT / GPL',
+			},
 			{role: 'Files', choice: 'Thunar, or Nautilus', license: 'GPL'},
 		],
 	},
 	{
 		group: 'Everyday',
 		rows: [
-			{role: 'Browser', choice: 'Firefox, or LibreWolf, Chromium', license: 'MPL'},
-			{role: 'Editors', choice: 'Neovim and Helix, both ship', license: 'Apache-2.0 / MPL'},
+			{
+				role: 'Browser',
+				choice: 'Firefox, or LibreWolf, Chromium',
+				license: 'MPL',
+			},
+			{
+				role: 'Editors',
+				choice: 'Neovim and Helix, both ship',
+				license: 'Apache-2.0 / MPL',
+			},
 			{role: 'Passwords', choice: 'KeePassXC, local-first', license: 'GPL'},
 			{role: 'Sync', choice: 'Syncthing, peer to peer', license: 'MPL'},
 			{role: 'Media', choice: 'mpv + imv', license: 'GPL / MIT'},
 			{role: 'Reading', choice: 'Papers + Foliate', license: 'GPL'},
-			{role: 'Scanning', choice: 'Document Scanner + XSane, driverless', license: 'GPL'},
-			{role: 'Terminal tools', choice: 'bash + ble.sh, fzf, zoxide, atuin, zellij, lazygit, micro', license: 'BSD / MIT'},
+			{
+				role: 'Scanning',
+				choice: 'Document Scanner + XSane, driverless',
+				license: 'GPL',
+			},
+			{
+				role: 'Terminal tools',
+				choice: 'bash + ble.sh, fzf, zoxide, atuin, zellij, lazygit, micro',
+				license: 'BSD / MIT',
+			},
 		],
 	},
 	{
 		group: 'One option away',
 		rows: [
 			{role: 'Creative', choice: 'GIMP, Inkscape, OBS Studio', license: 'GPL'},
-			{role: 'Developer tools', choice: 'Node.js, pnpm, uv, clang, cmake, Zed', license: 'MIT / GPL'},
-			{role: 'Virtual machines', choice: 'libvirt + QEMU/KVM + virt-manager', license: 'GPL / LGPL'},
+			{
+				role: 'Developer tools',
+				choice: 'Node.js, pnpm, uv, clang, cmake, Zed',
+				license: 'MIT / GPL',
+			},
+			{
+				role: 'Virtual machines',
+				choice: 'libvirt + QEMU/KVM + virt-manager',
+				license: 'GPL / LGPL',
+			},
 			{role: 'Torrents', choice: 'qBittorrent', license: 'GPL'},
-			{role: 'Flatpak', choice: 'Flathub + Flatseal, outside the libre rule', license: 'LGPL'},
+			{
+				role: 'Flatpak',
+				choice: 'Flathub + Flatseal, outside the libre rule',
+				license: 'LGPL',
+			},
 		],
 	},
 	{
 		group: 'On the machine',
 		rows: [
-			{role: 'Local model', choice: 'llama.cpp + Gemma 4 E4B, on the CPU', license: 'MIT / Apache-2.0'},
-			{role: 'Coding agent', choice: 'pi, with wherever as its web UI', license: 'MIT / AGPL'},
+			{
+				role: 'Local model',
+				choice: 'llama.cpp + Gemma 4 E4B, on the CPU',
+				license: 'MIT / Apache-2.0',
+			},
+			{
+				role: 'Coding agent',
+				choice: 'pi, with wherever as its web UI',
+				license: 'MIT / AGPL',
+			},
 			{role: 'Search', choice: 'SearXNG + webveil', license: 'AGPL'},
-			{role: 'Recall', choice: 'memonaut, your past agent sessions', license: 'AGPL'},
-			{role: 'Browser automation', choice: 'webhands on Chromium', license: 'AGPL / BSD'},
-			{role: 'Anonymous accounts', choice: 'anonctl, every packet through Tor', license: 'AGPL'},
+			{
+				role: 'Recall',
+				choice: 'memonaut, your past agent sessions',
+				license: 'AGPL',
+			},
+			{
+				role: 'Browser automation',
+				choice: 'webhands on Chromium',
+				license: 'AGPL / BSD',
+			},
+			{
+				role: 'Anonymous accounts',
+				choice: 'anonctl, every packet through Tor',
+				license: 'AGPL',
+			},
 		],
 	},
 ];

@@ -60,7 +60,9 @@
 				title="The modules are the product."
 				intro="An ISO is only a shortcut that installs them. No knowledge of wabisabi is needed to use the system, or to leave it."
 			/>
-			<div class="mt-16 grid gap-px overflow-hidden rounded-xl bg-ink-700/60 md:grid-cols-3">
+			<div
+				class="mt-16 grid gap-px overflow-hidden rounded-xl bg-ink-700/60 md:grid-cols-3"
+			>
 				{#each principles as p (p.title)}
 					<article class="bg-ink-900 p-8">
 						<h3 class="text-xl text-paper-light">{p.title}</h3>
@@ -88,7 +90,9 @@
 						<dl class="divide-y divide-ink-800">
 							{#each group.rows as row (row.role)}
 								<div class="py-3">
-									<dt class="text-xs tracking-wider text-ash uppercase">{row.role}</dt>
+									<dt class="text-xs tracking-wider text-ash uppercase">
+										{row.role}
+									</dt>
 									<dd class="mt-1 flex items-baseline justify-between gap-4">
 										<span class="text-paper">{row.choice}</span>
 										<span class="shrink-0 font-mono text-[0.7rem] text-stone"
@@ -107,8 +111,8 @@
 					Scrollable tiling
 				</p>
 				<p class="mt-3 max-w-2xl leading-relaxed text-paper-dim">
-					Windows sit in columns on an endless horizontal strip, and opening one never resizes
-					the others. A handful of keys is enough to start.
+					Windows sit in columns on an endless horizontal strip, and opening one
+					never resizes the others. A handful of keys is enough to start.
 				</p>
 				<ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
 					{#each keybinds as k (k.action)}
@@ -116,7 +120,7 @@
 							<span class="flex gap-1">
 								{#each k.keys as key (key)}
 									<kbd
-										class="rounded border border-ink-600 border-b-2 bg-ink-800 px-2 py-0.5 font-mono text-xs text-paper-light"
+										class="rounded border border-b-2 border-ink-600 bg-ink-800 px-2 py-0.5 font-mono text-xs text-paper-light"
 										>{key}</kbd
 									>
 								{/each}
@@ -157,15 +161,18 @@
 			>
 				<div>
 					<h3 class="text-2xl text-paper-light">{anon.title}</h3>
-					<p class="mt-3 max-w-3xl leading-relaxed text-paper-dim">{anon.body}</p>
+					<p class="mt-3 max-w-3xl leading-relaxed text-paper-dim">
+						{anon.body}
+					</p>
 				</div>
 				<pre
 					class="rounded-lg bg-ink-900 px-5 py-4 font-mono text-sm text-paper-light">anonctl verify</pre>
 			</article>
 			<p class="mt-8 text-sm text-ash">
 				The building blocks live in
-				<a class="underline decoration-ink-600 underline-offset-4 hover:text-paper" href={links.modules}
-					>nixos-modules</a
+				<a
+					class="underline decoration-ink-600 underline-offset-4 hover:text-paper"
+					href={links.modules}>nixos-modules</a
 				>, usable on any NixOS machine. What was verified and what was not:
 				<a
 					class="underline decoration-ink-600 underline-offset-4 hover:text-paper"
@@ -194,8 +201,8 @@
 							<div>
 								<p class="text-xl text-paper-light">Live ISO</p>
 								<p class="mt-1 text-sm text-paper-dim">
-									{formatSize($offline.size)}. Boots into the desktop to try it, then installs with
-									no network.
+									{formatSize($offline.size)}. Boots into the desktop to try it,
+									then installs with no network.
 								</p>
 							</div>
 							<a
@@ -210,27 +217,30 @@
 							<div>
 								<p class="text-xl text-paper-light">Netinstall ISO</p>
 								<p class="mt-1 text-sm text-paper-dim">
-									{formatSize($netinstall.size)}. A text installer that downloads the rest; needs a
-									network.
+									{formatSize($netinstall.size)}. A text installer that
+									downloads the rest; needs a network.
 								</p>
 							</div>
 							<a
 								href={$netinstall.url}
 								class="self-start rounded-md px-6 py-3 text-center font-medium transition {$offline
 									? 'border border-paper/30 text-paper-light hover:border-paper/70'
-									: 'bg-seal text-paper-light hover:bg-seal-light'}">Download the netinstall ISO</a
+									: 'bg-seal text-paper-light hover:bg-seal-light'}"
+								>Download the netinstall ISO</a
 							>
 						</div>
 					{/if}
 				</div>
 				<p class="mt-6 text-sm text-ash">
 					UEFI only.
-					<a class="underline decoration-ink-600 underline-offset-4 hover:text-paper" href={$latestRelease.sums}
-						>SHA256SUMS</a
+					<a
+						class="underline decoration-ink-600 underline-offset-4 hover:text-paper"
+						href={$latestRelease.sums}>SHA256SUMS</a
 					>
 					&middot;
-					<a class="underline decoration-ink-600 underline-offset-4 hover:text-paper" href={$latestRelease.notes}
-						>release notes</a
+					<a
+						class="underline decoration-ink-600 underline-offset-4 hover:text-paper"
+						href={$latestRelease.notes}>release notes</a
 					>
 				</p>
 			</div>
@@ -260,38 +270,41 @@
 				<div class="space-y-3">
 					<h3 class="text-lg text-paper-light">Then the machine is the repo</h3>
 					<p class="text-sm leading-relaxed text-paper-dim">
-						Change it by editing it. <code class="font-mono text-paper">/etc/nixos</code> links here,
-						so no flag is needed.
+						Change it by editing it. <code class="font-mono text-paper"
+							>/etc/nixos</code
+						> links here, so no flag is needed.
 					</p>
 					<CodeBlock code={install.repo} />
 				</div>
 				<div class="space-y-3">
 					<h3 class="text-lg text-paper-light">Secrets that can be pushed</h3>
 					<p class="text-sm leading-relaxed text-paper-dim">
-						Encrypted with sops to one age key. Keep a copy of the key: the repo plus the key is
-						the whole machine.
+						Encrypted with sops to one age key. Keep a copy of the key: the repo
+						plus the key is the whole machine.
 					</p>
 					<CodeBlock code={install.secrets} label="secrets" />
 				</div>
 				<div class="space-y-3">
 					<h3 class="text-lg text-paper-light">Already on NixOS?</h3>
 					<p class="text-sm leading-relaxed text-paper-dim">
-						Add the flake input, import the two modules, and opt in per host and per user. Both
-						are inert until enabled.
+						Add the flake input, import the two modules, and opt in per host and
+						per user. Both are inert until enabled.
 					</p>
 					<CodeBlock code={install.existing} label="configuration.nix" />
 				</div>
 				<div class="space-y-3">
 					<h3 class="text-lg text-paper-light">Or by hand, without the ISO</h3>
 					<p class="text-sm leading-relaxed text-paper-dim">
-						The installer fills in this same template, so the two paths cannot diverge.
+						The installer fills in this same template, so the two paths cannot
+						diverge.
 					</p>
 					<CodeBlock code={install.byHand} />
 				</div>
 			</div>
 
 			<p class="mt-12 text-sm text-ash">
-				How the installer works, restoring after a wipe, fleet repos and what is verified:
+				How the installer works, restoring after a wipe, fleet repos and what is
+				verified:
 				<a
 					class="underline decoration-ink-600 underline-offset-4 hover:text-paper"
 					href={links.installerNotes}>notes/installer.md</a
@@ -303,7 +316,9 @@
 	<section class="relative isolate overflow-hidden">
 		<img
 			src={url('/img/enso-wall-960.webp')}
-			srcset="{url('/img/enso-wall-960.webp')} 960w, {url('/img/enso-wall.webp')} 1456w"
+			srcset="{url('/img/enso-wall-960.webp')} 960w, {url(
+				'/img/enso-wall.webp',
+			)} 1456w"
 			sizes="100vw"
 			alt=""
 			loading="lazy"
@@ -314,12 +329,14 @@
 		></div>
 		<div class="mx-auto flex max-w-6xl justify-end px-6 py-32 sm:py-44">
 			<div class="max-w-md text-right">
-				<p class="font-serif text-4xl leading-tight font-light text-paper-light sm:text-5xl">
+				<p
+					class="font-serif text-4xl leading-tight font-light text-paper-light sm:text-5xl"
+				>
 					Imperfect, impermanent, yours.
 				</p>
 				<p class="mt-5 text-paper-dim">
-					Nothing about it needs to last longer than you want it to. Take what you like, override
-					the rest, leave whenever.
+					Nothing about it needs to last longer than you want it to. Take what
+					you like, override the rest, leave whenever.
 				</p>
 				<a
 					href="#install"
@@ -337,8 +354,12 @@
 	>
 		<div class="flex flex-wrap items-center gap-x-3 gap-y-1">
 			<img src={url('/enso.svg')} alt="" class="h-7 w-7" />
-			<span class="font-serif text-lg whitespace-nowrap text-paper-light">wabisabi</span>
-			<span class="w-full text-sm text-ash sm:w-auto">Open source only. Nothing to sign up for.</span>
+			<span class="font-serif text-lg whitespace-nowrap text-paper-light"
+				>wabisabi</span
+			>
+			<span class="w-full text-sm text-ash sm:w-auto"
+				>Open source only. Nothing to sign up for.</span
+			>
 		</div>
 		<div class="flex gap-6 text-sm text-paper-dim">
 			<a class="hover:text-paper-light" href={links.readme}>README</a>

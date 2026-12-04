@@ -14,7 +14,9 @@
 	}
 </script>
 
-<figure class="max-w-full min-w-0 overflow-hidden rounded-lg border border-ink-700 bg-ink-950/80">
+<figure
+	class="max-w-full min-w-0 overflow-hidden rounded-lg border border-ink-700 bg-ink-950/80"
+>
 	<figcaption
 		class="flex items-center justify-between border-b border-ink-700 px-4 py-2 font-mono text-xs text-ash"
 	>

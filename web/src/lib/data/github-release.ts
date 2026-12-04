@@ -14,7 +14,8 @@
  */
 import type {Release} from './releases';
 
-export const GITHUB_RELEASES = 'https://api.github.com/repos/wighawag/wabisabi/releases';
+export const GITHUB_RELEASES =
+	'https://api.github.com/repos/wighawag/wabisabi/releases';
 export const NETINSTALL = 'wabisabi-netinstall.iso';
 
 const isRecord = (v: unknown): v is Record<string, unknown> =>
@@ -28,19 +29,43 @@ const isRecord = (v: unknown): v is Record<string, unknown> =>
 export function pickFallback(json: unknown): Release | undefined {
 	if (!Array.isArray(json)) return undefined;
 	for (const r of json) {
-		if (!isRecord(r) || r.draft === true || typeof r.tag_name !== 'string') continue;
+		if (!isRecord(r) || r.draft === true || typeof r.tag_name !== 'string')
+			continue;
 		const version = r.tag_name.replace(/^v/, '');
 		if (!/^\d+\.\d+\.\d+/.test(version) || !Array.isArray(r.assets)) continue;
 		const assets = r.assets.filter(isRecord);
 		const iso = assets.find((a) => a.name === NETINSTALL);
-		const sha256 = typeof iso?.digest === 'string' ? /^sha256:([0-9a-f]{64})$/.exec(iso.digest)?.[1] : undefined;
-		if (!iso || !sha256 || typeof iso.size !== 'number' || typeof iso.browser_download_url !== 'string') continue;
-		const notes = typeof r.html_url === 'string' ? r.html_url : `https://github.com/wighawag/wabisabi/releases/tag/${r.tag_name}`;
-		const sums = assets.find((a) => a.name === 'SHA256SUMS')?.browser_download_url;
+		const sha256 =
+			typeof iso?.digest === 'string'
+				? /^sha256:([0-9a-f]{64})$/.exec(iso.digest)?.[1]
+				: undefined;
+		if (
+			!iso ||
+			!sha256 ||
+			typeof iso.size !== 'number' ||
+			typeof iso.browser_download_url !== 'string'
+		)
+			continue;
+		const notes =
+			typeof r.html_url === 'string'
+				? r.html_url
+				: `https://github.com/wighawag/wabisabi/releases/tag/${r.tag_name}`;
+		const sums = assets.find(
+			(a) => a.name === 'SHA256SUMS',
+		)?.browser_download_url;
 		return {
 			version,
-			date: typeof r.published_at === 'string' ? r.published_at.slice(0, 10) : '',
-			files: [{name: NETINSTALL, kind: 'netinstall', size: iso.size, sha256, url: iso.browser_download_url}],
+			date:
+				typeof r.published_at === 'string' ? r.published_at.slice(0, 10) : '',
+			files: [
+				{
+					name: NETINSTALL,
+					kind: 'netinstall',
+					size: iso.size,
+					sha256,
+					url: iso.browser_download_url,
+				},
+			],
 			sums: typeof sums === 'string' ? sums : notes,
 			notes,
 		};

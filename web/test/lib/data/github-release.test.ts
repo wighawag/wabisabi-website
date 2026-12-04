@@ -68,13 +68,17 @@ describe('pickFallback', () => {
 	it('gives nothing rather than throwing on junk', () => {
 		expect(pickFallback(null)).toBeUndefined();
 		expect(pickFallback({message: 'API rate limit exceeded'})).toBeUndefined();
-		expect(pickFallback([1, 'x', {tag_name: 'nightly', assets: [iso('nightly')]}])).toBeUndefined();
+		expect(
+			pickFallback([1, 'x', {tag_name: 'nightly', assets: [iso('nightly')]}]),
+		).toBeUndefined();
 	});
 });
 
 describe('the committed fallback', () => {
 	it('is a netinstall release on GitHub, valid as the bucket would describe it', () => {
-		expect(fileOf(committed as never, 'netinstall')?.url).toMatch(/^https:\/\/github\.com\/wighawag\/wabisabi\/releases\/download\//);
+		expect(fileOf(committed as never, 'netinstall')?.url).toMatch(
+			/^https:\/\/github\.com\/wighawag\/wabisabi\/releases\/download\//,
+		);
 		// Same shape the live index parses into.
 		expect(parseReleases({releases: [committed]}).length).toBe(1);
 	});

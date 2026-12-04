@@ -3,10 +3,14 @@
 	import {links} from '#lib/data/site.js';
 </script>
 
-<section class="relative isolate flex min-h-[100svh] items-end overflow-hidden sm:items-center">
+<section
+	class="relative isolate flex min-h-[100svh] items-end overflow-hidden sm:items-center"
+>
 	<img
 		src={url('/img/enso-wall.webp')}
-		srcset="{url('/img/enso-wall-960.webp')} 960w, {url('/img/enso-wall.webp')} 1456w"
+		srcset="{url('/img/enso-wall-960.webp')} 960w, {url(
+			'/img/enso-wall.webp',
+		)} 1456w"
 		sizes="100vw"
 		alt="A risograph print: a wide cream brush circle sweeping across dark indigo paper."
 		class="absolute inset-0 -z-20 h-full w-full object-cover object-[78%_50%]"
@@ -29,9 +33,9 @@
 				A desktop that stays yours.
 			</h1>
 			<p class="mt-6 text-lg leading-relaxed text-paper-dim sm:text-xl">
-				wabisabi is an opinionated, open-source-only Wayland desktop for NixOS. Every default
-				is an option you can override, the install is an ordinary flake you own, and nothing
-				asks for an account.
+				wabisabi is an opinionated, open-source-only Wayland desktop for NixOS.
+				Every default is an option you can override, the install is an ordinary
+				flake you own, and nothing asks for an account.
 			</p>
 			<div class="mt-10 flex flex-wrap gap-4">
 				<a

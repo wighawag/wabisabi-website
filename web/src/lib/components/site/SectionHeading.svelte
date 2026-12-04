@@ -9,7 +9,9 @@
 
 <header class="max-w-2xl">
 	<p class="font-mono text-xs tracking-[0.25em] text-ash uppercase">{kicker}</p>
-	<h2 class="mt-4 text-4xl leading-tight font-light text-paper-light sm:text-5xl">
+	<h2
+		class="mt-4 text-4xl leading-tight font-light text-paper-light sm:text-5xl"
+	>
 		{title}
 	</h2>
 	{#if intro}
