@@ -24,9 +24,10 @@
 # carries this file unchanged and the check says it has none.
 
 # The workspace
-package.json                  `branding` (the mark, the social card and the PWA icons from `branding/`) and `release:refresh`, the download card's fallback refreshed from GitHub
+LICENSE                       the site's licence, AGPL-3.0 (the template's is MIT)
+package.json                  its licence; `branding` (the mark, the social card and the PWA icons from `branding/`) and `release:refresh`, the download card's fallback refreshed from GitHub
 pnpm-lock.yaml                the lockfile with the three fonts added
-web/package.json              the site's three fonts (Fraunces, Inter, JetBrains Mono), and `release:refresh` beside a `build` that leaves the tree clean
+web/package.json              its licence; the site's three fonts (Fraunces, Inter, JetBrains Mono), and `release:refresh` beside a `build` that leaves the tree clean
 
 # The site
 web/src/app.html              the document in the site's ink and paper, and the loading accent in its paper colour
