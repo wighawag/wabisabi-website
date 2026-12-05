@@ -37,7 +37,7 @@
     "-- runs it, with format:check, on every push and pull request ----------": "",
     "---------------------- DEPLOY ----------------------": "",
     "build": "pnpm web:build",
-    "release:refresh": "pnpm --filter ./web release:refresh",
+    "release:refresh": "grun --filter ./web release:refresh",
     "serve": "grun --filter ./web serve",
     "---------------------- RUN FULL LOCAL SETUP ----------------------": "",
     "stop": "zellij kill-session $npm_package_name",
