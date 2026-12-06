@@ -30,10 +30,10 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      # `pnpm verify` runs web/test/offshoot-divergences.test.ts, which compares
-      # this repo with its stem; the checkout above has one commit of one
-      # branch, so fetch the config branch, the history and the stem (QA F27).
-      - run: node scripts/fetch-stems.mjs
+      # `pnpm verify` runs web/test/offshoot-tree.test.ts, which compares this
+      # repo with its stem; the checkout above has one commit of one branch, so
+      # fetch the config branch, the history and the stem (QA F27).
+      - run: pnpm exec offshoot tree fetch-stems
       # The download card's fallback, refreshed from the newest GitHub release
       # before the build (web/scripts/fallback-release.ts; a build alone uses
       # the committed file). The token lifts the GitHub API's anonymous rate
