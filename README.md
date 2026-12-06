@@ -1,6 +1,6 @@
 # wabisabi-website
 
-The website of [wabisabi](https://github.com/wighawag/wabisabi), a libre-only Wayland desktop shipped as NixOS modules. A static SvelteKit site, served at [wabisabi.computer](https://wabisabi.computer), built on [template-svelte-tailwind](https://github.com/wighawag/template-svelte-tailwind), which it tracks through the `stem` git remote.
+The website of [wabisabi](https://github.com/wighawag/wabisabi), a libre-only Wayland desktop shipped as NixOS modules. A static SvelteKit site, served at [wabisabi.computer](https://wabisabi.computer), built on [template-svelte-tailwind](https://github.com/wighawag/template-svelte-tailwind), which it tracks through the `stem` git remote: [`TEMPLATE-TREE-NODE.md`](TEMPLATE-TREE-NODE.md) says how it takes an update from it, and [`TEMPLATE-TREE.md`](TEMPLATE-TREE.md) what it inherits.
 
 ## Develop
 
@@ -9,6 +9,8 @@ pnpm i
 pnpm web:dev      # dev server
 pnpm verify       # type check, unit tests, static build into web/build
 ```
+
+In a fresh clone, run `node scripts/fetch-stems.mjs` once before `pnpm verify`: one of its tests compares this repository with its template, and fails until it has been fetched. `pnpm web:dev` serves the site at <http://localhost:5173>.
 
 ## Deploy
 
