@@ -3,5 +3,5 @@
   "branches": {
     "main": {}
   },
-  "verify": "pnpm install && pnpm verify"
+  "verify": "pnpm install && pnpm verify && npx -y templint@0.1"
 }
