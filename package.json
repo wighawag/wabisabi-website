@@ -27,7 +27,7 @@
     "---------------------- DEV ----------------------": "",
     "web:dev": "ldrun grun --filter ./web dev",
     "web:build": "ldrun grun --filter ./web build",
-    "branding": "node branding/build.mjs && node branding/card.mjs && pnpm --filter ./web generate-pwa-icons-and-tags",
+    "branding": "node branding/build.mjs && node branding/card.mjs && pnpm --filter ./web generate-pwa-icons",
     "---------------------- TEST ----------------------": "",
     "web:check": "grun --filter ./web check",
     "web:check:watch": "grun --filter ./web check:watch",
